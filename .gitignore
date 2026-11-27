@@ -1,0 +1,38 @@
+# --- Terraform: state and plugins can contain secrets and account details ---
+.terraform/
+*.tfstate
+*.tfstate.*
+.terraform.tfstate.lock.info
+crash.log
+crash.*.log
+*.tfvars
+*.tfvars.json
+!example.tfvars
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+*.tfplan
+# Keep .terraform.lock.hcl committed (pins provider versions)
+
+# --- Secrets and credentials ---
+.env
+.env.*
+*.pem
+*.key
+credentials
+.aws/
+
+# --- Unredacted captures: raw screenshots and raw JSON stay local ---
+local/
+
+# --- Python ---
+__pycache__/
+*.pyc
+.venv/
+
+# --- OS / editor ---
+Thumbs.db
+desktop.ini
+.DS_Store
+.vscode/
