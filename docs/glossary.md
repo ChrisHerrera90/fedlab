@@ -1,0 +1,50 @@
+# Glossary
+
+Plain-English definitions, added as each term first comes up in the project.
+
+## AWS accounts and identity
+| Term | Plain definition | First used |
+|---|---|---|
+| Access key | A permanent password for programs (not people). If it leaks, anyone can use the account. | Phase 0 |
+| Access portal | The web page where you sign in once with MFA and choose which AWS account and role to use. | Phase 0 |
+| AWS Organizations | A free AWS service that groups several AWS accounts under one bill and one set of rules. | Phase 0 |
+| Break-glass account | An emergency-only login, kept locked away and used only when normal access fails. | Phase 0 |
+| Centralized root access management | An IAM feature that removes all root credentials from member accounts, so nobody can sign in as root there. | Phase 0 |
+| Credential report | A downloadable IAM spreadsheet showing every user's password, MFA and access key status. It's the standard tool for an access review. | Phase 0 |
+| IAM Identity Center | AWS's central login service: one username and MFA gives access to many accounts. Also called AWS SSO. | Phase 0 |
+| Management account | The account that runs an AWS organization and pays the bill. | Phase 0 |
+| Member account | A separate, isolated account inside an organization. FedLab lives in one. | Phase 0 |
+| MFA (multi-factor authentication) | A second proof of identity beyond your password, such as a code from an app or a passkey. | Phase 0 |
+| OrganizationAccountAccessRole | An admin role AWS creates in new member accounts so the management account can get in. Treat it as an emergency door. | Phase 0 |
+| Permission set | A reusable bundle of permissions you attach to a user or group for a specific account. | Phase 0 |
+| Privileged root action | A root-level task run on a member account from the management account, short-lived and logged, without ever signing in as root. | Phase 0 |
+| Root user | The login tied to an AWS account's email address. It can do anything and no policy can limit it. | Phase 0 |
+
+## Cost
+| Term | Plain definition | First used |
+|---|---|---|
+| AWS Budget | A spending threshold that emails you when actual or forecast cost passes it. | Phase 0 |
+| Consolidated billing | Every account in an organization rolls up to one bill. | Phase 0 |
+| Public IPv4 address / Elastic IP | A public internet address AWS rents out by the hour, even when it sits unused. | Phase 0 |
+
+## Command line
+| Term | Plain definition | First used |
+|---|---|---|
+| boto3 | The Python library for talking to AWS. | Phase 0 |
+| PATH | The list of folders Windows searches when you type a command. New installs show up only in new terminal windows. | Phase 0 |
+| Profile (AWS CLI) | A named set of CLI settings (account, role, region). Ours is called `fedlab`. | Phase 0 |
+| SSO session | Your Identity Center login from the CLI. While it's valid, the CLI gets fresh temporary credentials automatically. | Phase 0 |
+| STS (Security Token Service) | The AWS service that hands out temporary credentials. `get-caller-identity` asks it "who am I right now?" | Phase 0 |
+| winget | Windows' built-in package installer: one command installs or updates a program. | Phase 0 |
+
+## Git and GitHub
+| Term | Plain definition | First used |
+|---|---|---|
+| Clone | Download a copy of a GitHub repo to your computer, already linked so you can send changes back. | Phase 0 |
+| Commit | A saved snapshot of changes, with a message explaining what changed. | Phase 0 |
+| `.gitignore` | A list of file patterns Git refuses to track. It keeps secrets and state files out of GitHub. | Phase 0 |
+| `.gitkeep` | An empty placeholder file. Git doesn't track empty folders, so this keeps the folder visible. | Phase 0 |
+| Noreply email | A GitHub-provided address used on commits so your real email stays private. | Phase 0 |
+| Push | Upload your local commits to GitHub. | Phase 0 |
+| Repository (repo) | A project folder that Git tracks, with its full history of changes. | Phase 0 |
+| Staging (`git add`) | Choosing which changes go into the next commit, like packing a box before sealing it. | Phase 0 |
