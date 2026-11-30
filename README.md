@@ -3,7 +3,15 @@
 > **Lab / portfolio project.** Nimbridge, Inc. and the Rural Infrastructure Grants Office (RIGO) are **fictional**. All data is **synthetic**. This is not a real ATO, not FedRAMP experience, and not a production system.
 
 ## What this is
-I'm building a small system in AWS and writing the security documentation a federal agency requires before it authorizes a system to operate. The work follows the NIST Risk Management Framework (RMF) steps **Prepare → Categorize → Select → Implement** and ends in a **System Security Plan (SSP)** backed by real configuration evidence.
+FedLab is a small system I'm building in AWS and taking through the full federal security authorization lifecycle, the same work GRC analysts and ISSOs do on FedRAMP and FISMA programs. One system carries through three projects, and each builds on the last.
+
+First, I **document** it. Following the NIST Risk Management Framework (RMF), I describe the system, categorize its data under FIPS 199, select and tailor NIST SP 800-53 Rev 5 Moderate controls, build the system with Terraform, and write the **System Security Plan (SSP)**. Every claim in it is backed by real configuration evidence.
+
+Next, I **assess** it. Working as an independent assessor would, I test those controls, rate each finding by risk, track the fixes in a **Plan of Action and Milestones (POA&M)**, prepare a simulated authorization decision, and run one month of **continuous monitoring**.
+
+Finally, I **automate** it. I turn the manual compliance work into code, using policy-as-code checks, an automated evidence pipeline and **OSCAL**, to produce a machine-readable authorization package in the style of **FedRAMP 20x**.
+
+The result: one system taken from an empty AWS account to documented, assessed and continuously monitored, with evidence for every step.
 
 ## Scenario (fictional)
 **Nimbridge, Inc.** is a small SaaS cloud service provider. Its product, **Nimbridge Intake**, is a web portal where the public submits requests and agency staff sort and handle them. **RIGO**, its first federal customer, uses it for questions from grant applicants and needs an agency authorization (FISMA / OMB A-130) at the **NIST SP 800-53 Rev 5 Moderate** baseline.
