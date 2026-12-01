@@ -19,6 +19,12 @@ Plain-English definitions, added as each term first comes up in the project.
 | Permission set | A reusable bundle of permissions you attach to a user or group for a specific account. | Phase 0 |
 | Privileged root action | A root-level task run on a member account from the management account, short-lived and logged, without ever signing in as root. | Phase 0 |
 | Root user | The login tied to an AWS account's email address. It can do anything and no policy can limit it. | Phase 0 |
+| Deployment model | Where the cloud runs and who shares it, e.g., public cloud (AWS commercial regions) vs. government cloud (AWS GovCloud). | Phase 1 |
+| Operational status | A system's life-cycle stage per NIST SP 800-18: Operational, Under Development, or Undergoing a Major Modification. | Phase 1 |
+| Privileged user | A user who can change the system itself (configuration, accounts, security settings), not just use it. | Phase 1 |
+| Service model | What the cloud provider manages for the customer: SaaS (the customer just uses the app), PaaS, or IaaS (the customer manages more). | Phase 1 |
+| System description | The SSP section that explains what a system is, what it's for, who uses it, and how it's deployed, written for someone who has never seen it. | Phase 1 |
+| Unique identifier | A short code an agency assigns to track a system in its inventory (FedLab's is NMB-INT1). | Phase 1 |
 
 ## Cost
 | Term | Plain definition | First used |
