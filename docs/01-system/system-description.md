@@ -1,6 +1,6 @@
 # System Description: Nimbridge Intake
 
-> **Lab disclaimer:** Nimbridge, Inc. and the Rural Infrastructure Grants Office (RIGO) are fictional. This is a portfolio lab built on a personal AWS account with synthetic data only.
+> > **Lab disclaimer:** Nimbridge, Inc. and the Rural Infrastructure Grants Office (RIGO) are fictional. This is a portfolio lab built on a personal AWS account with synthetic data only. It is not a production system, an ATO, or FedRAMP experience.
 
 | Field | Value |
 |---|---|

@@ -54,3 +54,12 @@ Plain-English definitions, added as each term first comes up in the project.
 | Push | Upload your local commits to GitHub. | Phase 0 |
 | Repository (repo) | A project folder that Git tracks, with its full history of changes. | Phase 0 |
 | Staging (`git add`) | Choosing which changes go into the next commit, like packing a box before sealing it. | Phase 0 |
+
+## RMF roles and documents
+
+| Authorizing Official (AO) | The senior official who formally accepts the risk of operating a system and signs the ATO. | Phase 1 |
+| ISSM (Information System Security Manager) | Oversees the security program and the ISSOs across multiple systems. | Phase 1 |
+| ISSO (Information System Security Officer) | The hands-on security lead for one system: keeps the SSP current, reviews findings, collects evidence. | Phase 1 |
+| Security Control Assessor (SCA) | An independent reviewer who tests whether security controls are implemented and working as described. | Phase 1 |
+| Separation of duties | Splitting key tasks between different people so no one person can both perform a risky action and approve it. | Phase 1 |
+| System Owner | The person responsible for a system's development, operation, and overall security. | Phase 1 |
