@@ -63,3 +63,8 @@ Plain-English definitions, added as each term first comes up in the project.
 | Security Control Assessor (SCA) | An independent reviewer who tests whether security controls are implemented and working as described. | Phase 1 |
 | Separation of duties | Splitting key tasks between different people so no one person can both perform a risky action and approve it. | Phase 1 |
 | System Owner | The person responsible for a system's development, operation, and overall security. | Phase 1 |
+| Authorization boundary | The line around everything the AO is authorizing: the components the system owner manages and is accountable for. | Phase 1 |
+| External service | Something outside the boundary that the system depends on or sends data to, documented with its risk but not authorized as part of the system. | Phase 1 |
+| Inherited control | Protection provided by another party underneath the system (e.g., AWS data centers and hardware) and covered by that party's own authorization. | Phase 1 |
+| Interconnection | A direct connection between two authorized systems with separate boundaries; requires a formal agreement. | Phase 1 |
+| Shared control | A control split between two parties, e.g., AWS runs the service and the system owner configures it. | Phase 1 |
