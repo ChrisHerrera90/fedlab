@@ -1,0 +1,177 @@
+<mxfile host="app.diagrams.net">
+  <diagram id="fedlab-dfd" name="Data flow">
+    <mxGraphModel dx="1100" dy="1000" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1140" pageHeight="1040" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" value="Nimbridge Intake (NMB-INT1) – Data Flow Diagram – Design v0.1" style="text;html=1;align=left;verticalAlign=middle;fontSize=16;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="20" y="12" width="1060" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="applicant" value="&lt;b&gt;Public applicant&lt;/b&gt;&lt;br&gt;(simulated in lab)" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#888888;dashed=1;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="560" y="55" width="210" height="56" as="geometry" />
+        </mxCell>
+        <mxCell id="boundary" value="Authorization boundary" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#E24B4A;strokeWidth=2;dashed=1;dashPattern=8 4;verticalAlign=bottom;align=right;spacingRight=30;spacingBottom=0;fontColor=#A32D2D;fontStyle=1;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="240" y="130" width="840" height="470" as="geometry" />
+        </mxCell>
+        <mxCell id="fedlab" value="fedlab account" style="rounded=1;arcSize=3;whiteSpace=wrap;html=1;fillColor=#E1F5EE;strokeColor=#0F6E56;verticalAlign=top;align=left;spacingLeft=12;spacingTop=4;fontStyle=1;fontSize=13;fontColor=#085041;" vertex="1" parent="1">
+          <mxGeometry x="260" y="160" width="800" height="300" as="geometry" />
+        </mxCell>
+        <mxCell id="ssm" value="&lt;b&gt;Session Manager&lt;/b&gt;&lt;br&gt;(admin access, no SSH)" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#666666;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="290" y="200" width="210" height="64" as="geometry" />
+        </mxCell>
+        <mxCell id="ec2" value="&lt;b&gt;EC2 web server&lt;/b&gt;&lt;br&gt;(public web page)" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#666666;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="560" y="200" width="210" height="64" as="geometry" />
+        </mxCell>
+        <mxCell id="s3" value="&lt;b&gt;S3 bucket + KMS key&lt;/b&gt;&lt;br&gt;(request records)" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#666666;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="830" y="200" width="210" height="64" as="geometry" />
+        </mxCell>
+        <mxCell id="trail" value="&lt;b&gt;CloudTrail&lt;/b&gt;&lt;br&gt;(records AWS API activity)" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#666666;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="290" y="290" width="210" height="64" as="geometry" />
+        </mxCell>
+        <mxCell id="backup" value="&lt;b&gt;AWS Backup vault&lt;/b&gt;&lt;br&gt;(server volume copies)" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#666666;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="560" y="290" width="210" height="64" as="geometry" />
+        </mxCell>
+        <mxCell id="sec" value="&lt;b&gt;Security services&lt;/b&gt;&lt;br&gt;GuardDuty, Inspector,&lt;br&gt;Config, Security Hub" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#666666;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="830" y="290" width="210" height="64" as="geometry" />
+        </mxCell>
+        <mxCell id="logs" value="&lt;b&gt;CloudTrail log bucket&lt;/b&gt;&lt;br&gt;(protected audit logs)" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#666666;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="290" y="380" width="210" height="64" as="geometry" />
+        </mxCell>
+        <mxCell id="sns" value="&lt;b&gt;CloudWatch alarm + SNS&lt;/b&gt;&lt;br&gt;(alert email)" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#666666;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="830" y="380" width="210" height="64" as="geometry" />
+        </mxCell>
+        <mxCell id="mgmt" value="Management account (Identity Center only)" style="rounded=1;arcSize=5;whiteSpace=wrap;html=1;fillColor=#EEEDFE;strokeColor=#534AB7;verticalAlign=top;align=left;spacingLeft=12;spacingTop=4;fontStyle=1;fontSize=13;fontColor=#3C3489;" vertex="1" parent="1">
+          <mxGeometry x="260" y="480" width="800" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="idc" value="&lt;b&gt;IAM Identity Center&lt;/b&gt;&lt;br&gt;(MFA sign-in, short-lived creds)" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#666666;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="290" y="512" width="300" height="56" as="geometry" />
+        </mxCell>
+        <mxCell id="laptop" value="&lt;b&gt;Admin laptop&lt;/b&gt;&lt;br&gt;+ admin script&lt;br&gt;(outside boundary)" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#888888;dashed=1;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="20" y="200" width="190" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="github" value="&lt;b&gt;GitHub repository&lt;/b&gt;&lt;br&gt;(public; Terraform, docs)" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#888888;dashed=1;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="20" y="620" width="190" height="56" as="geometry" />
+        </mxCell>
+        <mxCell id="inbox" value="&lt;b&gt;ISSO email inbox&lt;/b&gt;&lt;br&gt;(outside boundary)" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#888888;dashed=1;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="830" y="620" width="210" height="56" as="geometry" />
+        </mxCell>
+        <mxCell id="f1a" style="endArrow=block;endFill=1;html=1;rounded=0;strokeColor=#333333;strokeWidth=1.5;dashed=1;dashPattern=6 4;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="665" y="111" as="sourcePoint" />
+            <mxPoint x="665" y="198" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="f1b" style="endArrow=block;endFill=1;html=1;rounded=0;strokeColor=#333333;strokeWidth=1.5;dashed=1;dashPattern=6 4;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="770" y="232" as="sourcePoint" />
+            <mxPoint x="828" y="232" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="f2" style="endArrow=block;endFill=1;html=1;rounded=0;strokeColor=#333333;strokeWidth=1.5;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="60" y="200" as="sourcePoint" />
+            <mxPoint x="935" y="198" as="targetPoint" />
+            <Array as="points">
+              <mxPoint x="60" y="145" />
+              <mxPoint x="935" y="145" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="f3" style="endArrow=block;endFill=1;html=1;rounded=0;strokeColor=#333333;strokeWidth=1.5;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="115" y="300" as="sourcePoint" />
+            <mxPoint x="288" y="540" as="targetPoint" />
+            <Array as="points">
+              <mxPoint x="115" y="540" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="f4a" style="endArrow=block;endFill=1;html=1;rounded=0;strokeColor=#333333;strokeWidth=1.5;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="210" y="232" as="sourcePoint" />
+            <mxPoint x="288" y="232" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="f4b" style="endArrow=block;endFill=1;html=1;rounded=0;strokeColor=#333333;strokeWidth=1.5;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="500" y="232" as="sourcePoint" />
+            <mxPoint x="558" y="232" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="f5" style="endArrow=block;endFill=1;html=1;rounded=0;strokeColor=#333333;strokeWidth=1.5;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="395" y="354" as="sourcePoint" />
+            <mxPoint x="395" y="378" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="f6a" style="endArrow=block;endFill=1;html=1;rounded=0;strokeColor=#333333;strokeWidth=1.5;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="935" y="354" as="sourcePoint" />
+            <mxPoint x="935" y="378" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="f6b" style="endArrow=block;endFill=1;html=1;rounded=0;strokeColor=#333333;strokeWidth=1.5;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1040" y="412" as="sourcePoint" />
+            <mxPoint x="1042" y="648" as="targetPoint" />
+            <Array as="points">
+              <mxPoint x="1068" y="412" />
+              <mxPoint x="1068" y="648" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="f7" style="endArrow=block;endFill=1;html=1;rounded=0;strokeColor=#333333;strokeWidth=1.5;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="665" y="264" as="sourcePoint" />
+            <mxPoint x="665" y="288" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="f8" style="endArrow=block;endFill=1;html=1;rounded=0;strokeColor=#333333;strokeWidth=1.5;startArrow=block;startFill=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="60" y="302" as="sourcePoint" />
+            <mxPoint x="60" y="618" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="b0" value="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#333333;fontSize=11;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="675" y="160" width="20" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="b1" value="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#333333;fontSize=11;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="789" y="204" width="20" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="b2" value="2" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#333333;fontSize=11;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="590" y="135" width="20" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="b3" value="3" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#333333;fontSize=11;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="105" y="420" width="20" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="b4" value="4" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#333333;fontSize=11;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="215" y="222" width="20" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="b5" value="4" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#333333;fontSize=11;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="519" y="204" width="20" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="b6" value="5" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#333333;fontSize=11;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="410" y="356" width="20" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="b7" value="6" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#333333;fontSize=11;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="950" y="356" width="20" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="b8" value="6" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#333333;fontSize=11;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="1058" y="520" width="20" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="b9" value="7" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#333333;fontSize=11;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="680" y="266" width="20" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="b10" value="8" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#333333;fontSize=11;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="50" y="450" width="20" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="table" value='&lt;table style="border-collapse:collapse;font-size:11px;width:100%;"&gt;&lt;tr style="background:#F1EFE8;"&gt;&lt;th style="border:1px solid #999;padding:3px 6px;text-align:left;" width="40"&gt;#&lt;/th&gt;&lt;th style="border:1px solid #999;padding:3px 6px;text-align:left;" width="250"&gt;Flow&lt;/th&gt;&lt;th style="border:1px solid #999;padding:3px 6px;text-align:left;" width="270"&gt;Data&lt;/th&gt;&lt;th style="border:1px solid #999;padding:3px 6px;text-align:left;" width="210"&gt;In transit&lt;/th&gt;&lt;th style="border:1px solid #999;padding:3px 6px;text-align:left;" width="200"&gt;At rest&lt;/th&gt;&lt;th style="border:1px solid #999;padding:3px 6px;text-align:left;" width="90"&gt;Lab status&lt;/th&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style="border:1px solid #999;padding:3px 6px;text-align:left;"&gt;1&lt;/td&gt;&lt;td style="border:1px solid #999;padding:3px 6px;text-align:left;"&gt;Applicant → web server → S3&lt;/td&gt;&lt;td style="border:1px solid #999;padding:3px 6px;text-align:left;"&gt;Name, email, phone, question, documents&lt;/td&gt;&lt;td style="border:1px solid #999;padding:3px 6px;text-align:left;"&gt;HTTPS (TLS); method set in Phase 3&lt;/td&gt;&lt;td style="border:1px solid #999;padding:3px 6px;text-align:left;"&gt;KMS, versioning, private&lt;/td&gt;&lt;td style="border:1px solid #999;padding:3px 6px;text-align:left;"&gt;Simulated&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style="border:1px solid #999;padding:3px 6px;text-align:left;"&gt;2&lt;/td&gt;&lt;td style="border:1px solid #999;padding:3px 6px;text-align:left;"&gt;Admin script → S3&lt;/td&gt;&lt;td style="border:1px solid #999;padding:3px 6px;text-align:left;"&gt;Synthetic applicant records&lt;/td&gt;&lt;td style="border:1px solid #999;padding:3px 6px;text-align:left;"&gt;TLS (AWS API)&lt;/td&gt;&lt;td style="border:1px solid #999;padding:3px 6px;text-align:left;"&gt;KMS, versioning, private&lt;/td&gt;&lt;td style="border:1px solid #999;padding:3px 6px;text-align:left;"&gt;Phase 4&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style="border:1px solid #999;padding:3px 6px;text-align:left;"&gt;3&lt;/td&gt;&lt;td style="border:1px solid #999;padding:3px 6px;text-align:left;"&gt;Laptop → Identity Center → fedlab&lt;/td&gt;&lt;td style="border:1px solid #999;padding:3px 6px;text-align:left;"&gt;Sign-in, MFA, short-lived creds, API calls&lt;/td&gt;&lt;td style="border:1px solid #999;padding:3px 6px;text-align:left;"&gt;TLS; MFA every sign-in&lt;/td&gt;&lt;td style="border:1px solid #999;padding:3px 6px;text-align:left;"&gt;No long-term keys stored&lt;/td&gt;&lt;td style="border:1px solid #999;padding:3px 6px;text-align:left;"&gt;Phase 4&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style="border:1px solid #999;padding:3px 6px;text-align:left;"&gt;4&lt;/td&gt;&lt;td style="border:1px solid #999;padding:3px 6px;text-align:left;"&gt;Laptop → Session Manager → EC2&lt;/td&gt;&lt;td style="border:1px solid #999;padding:3px 6px;text-align:left;"&gt;Admin commands and output&lt;/td&gt;&lt;td style="border:1px solid #999;padding:3px 6px;text-align:left;"&gt;TLS; no SSH; sessions logged&lt;/td&gt;&lt;td style="border:1px solid #999;padding:3px 6px;text-align:left;"&gt;n/a&lt;/td&gt;&lt;td style="border:1px solid #999;padding:3px 6px;text-align:left;"&gt;Phase 4&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style="border:1px solid #999;padding:3px 6px;text-align:left;"&gt;5&lt;/td&gt;&lt;td style="border:1px solid #999;padding:3px 6px;text-align:left;"&gt;AWS activity → CloudTrail → logs&lt;/td&gt;&lt;td style="border:1px solid #999;padding:3px 6px;text-align:left;"&gt;Who did what, when, from where&lt;/td&gt;&lt;td style="border:1px solid #999;padding:3px 6px;text-align:left;"&gt;TLS within AWS&lt;/td&gt;&lt;td style="border:1px solid #999;padding:3px 6px;text-align:left;"&gt;Encrypted; log file validation&lt;/td&gt;&lt;td style="border:1px solid #999;padding:3px 6px;text-align:left;"&gt;Phase 4&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style="border:1px solid #999;padding:3px 6px;text-align:left;"&gt;6&lt;/td&gt;&lt;td style="border:1px solid #999;padding:3px 6px;text-align:left;"&gt;Findings → alarm → SNS → inbox&lt;/td&gt;&lt;td style="border:1px solid #999;padding:3px 6px;text-align:left;"&gt;Finding summary, no applicant data&lt;/td&gt;&lt;td style="border:1px solid #999;padding:3px 6px;text-align:left;"&gt;TLS to email; leaves boundary&lt;/td&gt;&lt;td style="border:1px solid #999;padding:3px 6px;text-align:left;"&gt;Inbox outside boundary&lt;/td&gt;&lt;td style="border:1px solid #999;padding:3px 6px;text-align:left;"&gt;Phase 4&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style="border:1px solid #999;padding:3px 6px;text-align:left;"&gt;7&lt;/td&gt;&lt;td style="border:1px solid #999;padding:3px 6px;text-align:left;"&gt;EC2 volume → AWS Backup vault&lt;/td&gt;&lt;td style="border:1px solid #999;padding:3px 6px;text-align:left;"&gt;Copy of server disk (OS, app, config)&lt;/td&gt;&lt;td style="border:1px solid #999;padding:3px 6px;text-align:left;"&gt;Within AWS&lt;/td&gt;&lt;td style="border:1px solid #999;padding:3px 6px;text-align:left;"&gt;Vault encryption (Phase 3)&lt;/td&gt;&lt;td style="border:1px solid #999;padding:3px 6px;text-align:left;"&gt;Phase 4&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style="border:1px solid #999;padding:3px 6px;text-align:left;"&gt;8&lt;/td&gt;&lt;td style="border:1px solid #999;padding:3px 6px;text-align:left;"&gt;Laptop ↔ GitHub&lt;/td&gt;&lt;td style="border:1px solid #999;padding:3px 6px;text-align:left;"&gt;Terraform code, docs (public repo)&lt;/td&gt;&lt;td style="border:1px solid #999;padding:3px 6px;text-align:left;"&gt;HTTPS; GitHub 2FA&lt;/td&gt;&lt;td style="border:1px solid #999;padding:3px 6px;text-align:left;"&gt;No secrets or state files&lt;/td&gt;&lt;td style="border:1px solid #999;padding:3px 6px;text-align:left;"&gt;In use&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;' style="text;html=1;align=left;verticalAlign=top;overflow=fill;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="20" y="705" width="1060" height="236" as="geometry" />
+        </mxCell>
+        <mxCell id="legend" value="&lt;b&gt;Lab diagram: Nimbridge and RIGO are fictional; synthetic data only; not a production system.&lt;/b&gt;&lt;br&gt;Dashed arrows = simulated or not built in the lab. Numbers on arrows match the table rows. Applicant data lives in S3, not on the server disk." style="text;html=1;align=left;verticalAlign=top;fontSize=12;fontColor=#444444;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="20" y="949" width="1060" height="50" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
