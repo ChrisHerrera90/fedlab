@@ -1,0 +1,103 @@
+<mxfile host="65bd71144e">
+    <diagram id="fedlab-boundary" name="Authorization boundary">
+        <mxGraphModel dx="403" dy="299" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1040" pageHeight="850" math="0" shadow="0">
+            <root>
+                <mxCell id="0"/>
+                <mxCell id="1" parent="0"/>
+                <mxCell id="title" parent="1" style="text;html=1;align=left;verticalAlign=middle;fontSize=16;fontStyle=1;" value="Nimbridge Intake (NMB-INT1) – Authorization Boundary – Design v0.1" vertex="1">
+                    <mxGeometry height="34" width="960" x="20" y="12" as="geometry"/>
+                </mxCell>
+                <mxCell id="aws" parent="1" style="rounded=1;arcSize=2;whiteSpace=wrap;html=1;fillColor=#F5F5F5;strokeColor=#999999;verticalAlign=top;align=left;spacingLeft=12;spacingTop=6;fontSize=12;" value="&lt;b&gt;AWS Cloud – us-east-1&lt;/b&gt;&lt;br&gt;Inherited from AWS: data centers, physical security, hardware, hypervisor (AWS US East/West, FedRAMP Class C)" vertex="1">
+                    <mxGeometry height="640" width="740" x="240" y="60" as="geometry"/>
+                </mxCell>
+                <mxCell id="boundary" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#E24B4A;strokeWidth=2;dashed=1;dashPattern=8 4;verticalAlign=top;align=right;spacingRight=12;spacingTop=2;fontColor=#A32D2D;fontStyle=1;fontSize=13;" value="Authorization boundary" vertex="1">
+                    <mxGeometry height="500" width="700" x="260" y="120" as="geometry"/>
+                </mxCell>
+                <mxCell id="fedlab" parent="1" style="rounded=1;arcSize=3;whiteSpace=wrap;html=1;fillColor=#E1F5EE;strokeColor=#0F6E56;verticalAlign=top;align=left;spacingLeft=12;spacingTop=4;fontStyle=1;fontSize=13;fontColor=#085041;" value="fedlab account – admin work uses short-lived FedLabAdmin credentials" vertex="1">
+                    <mxGeometry height="300" width="660" x="280" y="150" as="geometry"/>
+                </mxCell>
+                <mxCell id="vpc" parent="1" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#666666;fontSize=12;" value="&lt;b&gt;VPC + public subnet + SG&lt;/b&gt;&lt;br&gt;(inbound web traffic only)" vertex="1">
+                    <mxGeometry height="70" width="195" x="300" y="190" as="geometry"/>
+                </mxCell>
+                <mxCell id="ec2" parent="1" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#666666;fontSize=12;" value="&lt;b&gt;EC2 web server&lt;/b&gt;&lt;br&gt;Amazon Linux 2023 + software" vertex="1">
+                    <mxGeometry height="70" width="195" x="515" y="190" as="geometry"/>
+                </mxCell>
+                <mxCell id="s3" parent="1" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#666666;fontSize=12;" value="&lt;b&gt;S3 data bucket + KMS key&lt;/b&gt;&lt;br&gt;(encrypted request records)" vertex="1">
+                    <mxGeometry height="70" width="195" x="730" y="190" as="geometry"/>
+                </mxCell>
+                <mxCell id="trail" parent="1" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#666666;fontSize=12;" value="&lt;b&gt;CloudTrail + log bucket&lt;/b&gt;&lt;br&gt;(admin activity records)" vertex="1">
+                    <mxGeometry height="70" width="195" x="300" y="275" as="geometry"/>
+                </mxCell>
+                <mxCell id="config" parent="1" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#666666;fontSize=12;" value="&lt;b&gt;AWS Config +&lt;/b&gt;&lt;br&gt;Security Hub CSPM" vertex="1">
+                    <mxGeometry height="70" width="195" x="515" y="275" as="geometry"/>
+                </mxCell>
+                <mxCell id="gd" parent="1" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#666666;fontSize=12;" value="&lt;b&gt;GuardDuty + Inspector&lt;/b&gt;&lt;br&gt;(threats, vulnerabilities)" vertex="1">
+                    <mxGeometry height="70" width="195" x="730" y="275" as="geometry"/>
+                </mxCell>
+                <mxCell id="sns" parent="1" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#666666;fontSize=12;" value="&lt;b&gt;CloudWatch alarm + SNS&lt;/b&gt;&lt;br&gt;(security alerts)" vertex="1">
+                    <mxGeometry height="70" width="195" x="300" y="360" as="geometry"/>
+                </mxCell>
+                <mxCell id="ssm" parent="1" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#666666;fontSize=12;" value="&lt;b&gt;SSM Session Manager&lt;/b&gt;&lt;br&gt;(admin access, no SSH)" vertex="1">
+                    <mxGeometry height="70" width="195" x="515" y="360" as="geometry"/>
+                </mxCell>
+                <mxCell id="backup" parent="1" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#666666;fontSize=12;" value="&lt;b&gt;AWS Backup plan + vault&lt;/b&gt;&lt;br&gt;(server volume backups)" vertex="1">
+                    <mxGeometry height="70" width="195" x="730" y="360" as="geometry"/>
+                </mxCell>
+                <mxCell id="mgmt" parent="1" style="rounded=1;arcSize=5;whiteSpace=wrap;html=1;fillColor=#EEEDFE;strokeColor=#534AB7;verticalAlign=top;align=left;spacingLeft=12;spacingTop=4;fontStyle=1;fontSize=13;fontColor=#3C3489;" value="Management account – only these services are inside the boundary" vertex="1">
+                    <mxGeometry height="130" width="660" x="280" y="470" as="geometry"/>
+                </mxCell>
+                <mxCell id="idc" parent="1" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#666666;fontSize=12;" value="&lt;b&gt;IAM Identity Center + AWS Organizations&lt;/b&gt;&lt;br&gt;(MFA sign-in; issues short-lived credentials)" vertex="1">
+                    <mxGeometry height="70" width="620" x="300" y="510" as="geometry"/>
+                </mxCell>
+                <mxCell id="oos" parent="1" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#999999;dashed=1;fontSize=12;fontColor=#555555;" value="Management account billing and budget alerts – not relevant (outside boundary)" vertex="1">
+                    <mxGeometry height="50" width="660" x="280" y="635" as="geometry"/>
+                </mxCell>
+                <mxCell id="rigo" parent="1" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#888888;dashed=1;fontSize=12;" value="&lt;b&gt;RIGO staff devices&lt;/b&gt;&lt;br&gt;(not built in lab)" vertex="1">
+                    <mxGeometry height="70" width="200" x="20" y="105" as="geometry"/>
+                </mxCell>
+                <mxCell id="public" parent="1" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#888888;dashed=1;fontSize=12;" value="&lt;b&gt;Public users + internet&lt;/b&gt;&lt;br&gt;(untrusted traffic)" vertex="1">
+                    <mxGeometry height="70" width="200" x="20" y="200" as="geometry"/>
+                </mxCell>
+                <mxCell id="inbox" parent="1" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#888888;dashed=1;fontSize=12;" value="&lt;b&gt;ISSO email inbox&lt;/b&gt;&lt;br&gt;(receives SNS alerts)" vertex="1">
+                    <mxGeometry height="70" width="200" x="20" y="330" as="geometry"/>
+                </mxCell>
+                <mxCell id="sQv7ilmYMT91bJsAiPEZ-1" edge="1" parent="1" source="laptop" style="edgeStyle=none;html=1;exitX=0.75;exitY=1;exitDx=0;exitDy=0;entryX=0.75;entryY=0;entryDx=0;entryDy=0;" target="github">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="laptop" parent="1" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#888888;dashed=1;fontSize=12;" value="&lt;b&gt;Admin laptop&lt;/b&gt;&lt;br&gt;(MFA, short-lived SSO creds)" vertex="1">
+                    <mxGeometry height="70" width="200" x="20" y="490" as="geometry"/>
+                </mxCell>
+                <mxCell id="github" parent="1" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#888888;dashed=1;fontSize=12;" value="&lt;b&gt;GitHub repository&lt;/b&gt;&lt;br&gt;(Terraform code, 2FA on)" vertex="1">
+                    <mxGeometry height="70" width="200" x="20" y="620" as="geometry"/>
+                </mxCell>
+                <mxCell id="legend" parent="1" style="text;html=1;align=left;verticalAlign=middle;fontSize=12;fontColor=#444444;" value="Lab diagram: Nimbridge and RIGO are fictional; synthetic data only; not a production system.&lt;br&gt;Legend:  red dashed line = authorization boundary  ·  gray container = AWS (inherited)  ·  dashed boxes = outside the boundary  ·  arrows = connections&lt;br&gt;Admin flow: the laptop signs in through Identity Center (management account), then works in the fedlab account." vertex="1">
+                    <mxGeometry height="84" width="960" x="20" y="712" as="geometry"/>
+                </mxCell>
+                <mxCell id="e1" edge="1" parent="1" source="public" style="endArrow=block;endFill=1;html=1;rounded=0;strokeColor=#333333;strokeWidth=1.5;" target="vpc">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e2" edge="1" parent="1" source="sns" style="endArrow=block;endFill=1;html=1;rounded=0;strokeColor=#333333;strokeWidth=1.5;" target="inbox">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e3" edge="1" parent="1" style="endArrow=block;endFill=1;html=1;rounded=0;strokeColor=#333333;strokeWidth=1.5;exitX=1;exitY=0.5;">
+                    <mxGeometry relative="1" as="geometry">
+                        <mxPoint x="220" y="510" as="sourcePoint"/>
+                        <mxPoint x="280" y="511.53846153846143" as="targetPoint"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="e4" edge="1" parent="1" source="github" style="endArrow=block;endFill=1;html=1;rounded=0;strokeColor=#333333;strokeWidth=1.5;" target="laptop">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e5" edge="1" parent="1" style="endArrow=block;endFill=1;html=1;rounded=0;strokeColor=#333333;strokeWidth=1.5;exitX=1;exitY=0.214;entryX=0;entryY=0.967;">
+                    <mxGeometry relative="1" x="-0.007" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="220" y="420"/>
+                        </Array>
+                        <mxPoint x="220" y="484.88" as="sourcePoint"/>
+                        <mxPoint x="280" y="419.9999999999999" as="targetPoint"/>
+                    </mxGeometry>
+                </mxCell>
+            </root>
+        </mxGraphModel>
+    </diagram>
+</mxfile>
