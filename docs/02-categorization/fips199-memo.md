@@ -2,7 +2,7 @@
 
 > **Lab / portfolio project.** Nimbridge, Inc. and the Rural Infrastructure Grants Office (RIGO) are fictional. All data is synthetic. This is not a real authorization or FedRAMP package.
 
-**Status:** DRAFT (step 2.1 complete; ratings pending)
+**Status:** DRAFT (steps 2.1–2.3 complete; AO approval pending)
 **Source:** NIST SP 800-60 Vol 2 Rev 1 (Aug 2008), the current final version. Rev 2 exists only as an initial working draft (Jan 2024).
 
 ## Mission
@@ -36,3 +36,52 @@ RIGO (fictional) awards grants that fund rural infrastructure projects. Nimbridg
 | INV-08b Security documentation (SSP, diagrams) | C.3.5.5 Information Security | Low / Moderate / Low | The SSP and diagrams define the system's security policies, procedures and controls. |
 
 The full SP 800-60 Vol 2 Rev 1 catalog was reviewed. D.23.1 Federal Grants (Non-State) and D.25.2 Project/Competitive Grants were considered and rejected: the system handles questions about grants, not grant applications, awards or payments.
+
+## Impact Ratings by Information Type
+
+Ratings reflect potential harm to RIGO's operations and assets and to individuals (applicants), assessed before security controls are applied (FIPS 199; SP 800-60 Vol 1, Steps 2–3).
+
+### C.2.6.1 Customer Services (INV-01, INV-02): provisional L / L / L → final M / M / L
+- **C = Moderate (raised):** Applicant PII (names, contact details, uploaded documents) is protected by the Privacy Act of 1974. NIST's special factor for this type, with C.2.8.9 Personal Identity and Authentication as the reference level, supports Moderate: unauthorized disclosure could harm applicants and violate the Privacy Act.
+- **I = Moderate (raised):** Altered applicant inquiry data or handling records would degrade RIGO's ability to give applicants accurate answers about its grant programs.
+- **A = Low (no adjustment):** Delays in accessing inquiry data slow down processing but do not stop RIGO's operations.
+
+### C.2.6.3 Product Outreach (INV-03): provisional L / L / L → final L / M / L
+- **C = Low (no adjustment):** The public web page holds no sensitive data that is not already public.
+- **I = Moderate (raised):** Per NIST's special factor for false or misleading information, altered page content can mislead applicants and cause a loss of trust in RIGO.
+- **A = Low (no adjustment):** An outage delays access to public program information but does not stop RIGO's operations.
+
+### C.3.5.4 IT Infrastructure Maintenance (INV-04, INV-07, INV-08a): provisional L / L / L → final M / M / L
+- **C = Moderate (raised):** NIST sets this type's impact by the information processed through the infrastructure. Leaked authentication data, server configuration or Terraform code can lead to applicant PII being compromised.
+- **I = Moderate (raised):** Unauthorized changes to credentials, server software and configuration, or Terraform files can give an attacker admin control and hide a compromise, leading to PII exposure.
+- **A = Low (no adjustment):** Downtime does not directly impact RIGO's operations or compromise PII.
+
+### C.3.5.5 Information Security (INV-08b): provisional L / M / L → final M / M / L
+- **C = Moderate (raised):** Exposed security documents reveal security settings and known control gaps that can help an attacker compromise PII. Real SSPs are normally restricted (e.g., marked CUI). *Lab note: this repository is public by design; it describes a fictional lab with synthetic data and contains no secrets.*
+- **I = Moderate (no adjustment):** An altered SSP that no longer matches the real system could mislead the AO and assessors about its security.
+- **A = Low (no adjustment):** Unavailability does not directly impact RIGO's operations or compromise PII.
+
+### C.3.5.8 System and Network Monitoring (INV-05, INV-06): provisional M / M / L → final M / M / L (no adjustment)
+- **C = Moderate:** Exposed audit logs and security findings reveal the architecture, admin identities, IP addresses and vulnerabilities, which contributes to exposing PII.
+- **I = Moderate:** Altered logs or findings cause a lack of intrusion detection, so a compromise of PII could go unnoticed.
+- **A = Low:** Unavailability does not hinder RIGO's operations or directly impact PII.
+
+## System Security Categorization
+
+| Information type | C | I | A |
+|---|---|---|---|
+| C.2.6.1 Customer Services | Moderate | Moderate | Low |
+| C.2.6.3 Product Outreach | Low | Moderate | Low |
+| C.3.5.4 IT Infrastructure Maintenance | Moderate | Moderate | Low |
+| C.3.5.5 Information Security | Moderate | Moderate | Low |
+| C.3.5.8 System and Network Monitoring | Moderate | Moderate | Low |
+| **High-water mark** | **Moderate** | **Moderate** | **Low** |
+
+SC Nimbridge Intake = {(confidentiality, Moderate), (integrity, Moderate), (availability, Low)}
+
+**System-level adjustments considered (SP 800-60 Vol 1; NIST RMF Categorize FAQ):**
+- **Aggregation: none.** Even in bulk, applicant contact details and questions would cause serious, not severe, harm; the system collects no SSNs or financial account numbers.
+- **Critical system functionality: none.** No other system connects to or depends on Nimbridge Intake (no interconnections).
+- **Extenuating circumstances: none.** The system is public-facing, but its function (answering applicant questions) is not time-critical or safety-related.
+
+**Overall security categorization: MODERATE.** Confidentiality and integrity are Moderate because the system stores and processes applicant PII protected by the Privacy Act of 1974 and supports RIGO's applicant customer-service function. This categorization selects the NIST SP 800-53B Moderate control baseline (Phase 3).
