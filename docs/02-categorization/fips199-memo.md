@@ -115,7 +115,7 @@ The System Owner will review this categorization at least annually, and whenever
 |---|---|---|---|---|
 | Approved | Dana Whitaker | Authorizing Official | /s/ (simulated) | 2026-12-21 |
 | Concurred | Marcus Reyes | ISSM | /s/ (simulated) | 2026-12-21 |
-| Concurred | <IO NAME> | Information Owner | /s/ (simulated) | 2026-12-21 |
+| Concurred | Mr. Smith | Information Owner | /s/ (simulated) | 2026-12-21 |
 
 ## References
 - FIPS 199, *Standards for Security Categorization of Federal Information and Information Systems* (February 2004)

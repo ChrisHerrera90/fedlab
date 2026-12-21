@@ -68,3 +68,29 @@ Plain-English definitions, added as each term first comes up in the project.
 | Inherited control | Protection provided by another party underneath the system (e.g., AWS data centers and hardware) and covered by that party's own authorization. | Phase 1 |
 | Interconnection | A direct connection between two authorized systems with separate boundaries; requires a formal agreement. | Phase 1 |
 | Shared control | A control split between two parties, e.g., AWS runs the service and the system owner configures it. | Phase 1 |
+
+## Phase 2: Categorize
+| Term | Plain definition | First used |
+|---|---|---|
+| Categorize (RMF step 2) | The RMF step where you decide how much harm a system could cause if its information were compromised. | Phase 2 |
+| Security categorization | The formal Low / Moderate / High rating of a system, based on the information it holds. | Phase 2 |
+| FIPS 199 | The federal standard that defines how to rate information and systems as Low, Moderate or High impact. | Phase 2 |
+| Security objectives (C/I/A) | Confidentiality (keep it secret), Integrity (keep it accurate), Availability (keep it reachable). Each is rated separately. | Phase 2 |
+| Information type | A category of information (for example, customer service records) defined by NIST or the agency, used as the unit you rate. | Phase 2 |
+| SP 800-60 | NIST's guide (Vol 1) and catalog (Vol 2) of federal information types, with suggested impact levels for each. | Phase 2 |
+| Impact level | How bad the harm would be (Low = limited, Moderate = serious, High = severe or catastrophic) if C, I or A were lost. | Phase 2 |
+| Potential impact (FIPS 199) | The harm that losing C, I or A would cause to the agency's operations, the agency's assets, or individuals. It is rated for the agency that owns the information, not for the contractor running the system. | Phase 2 |
+| High-water mark | The rule that a system's overall rating equals the highest rating of any information type it holds. | Phase 2 |
+| Data inventory | A list of every kind of data a system holds or moves: what it is, who it's about, and where it lives. It is the input to security categorization. | Phase 2 |
+| Mission-based information type | Information tied to an agency's core public job (e.g., awarding grants). Listed in SP 800-60 Vol 2, Appendix D. | Phase 2 |
+| Management and support information type | Information from back-office functions every agency has (e.g., customer service, IT security). Listed in SP 800-60 Vol 2, Appendix C. | Phase 2 |
+| Provisional impact level | NIST's suggested starting C/I/A rating for an information type in SP 800-60 Vol 2. You adjust it, with written justification, to fit your system. | Phase 2 |
+| Special factor (SP 800-60) | A note in each NIST information type explaining when to raise or lower its provisional rating (e.g., Privacy Act data raises confidentiality). | Phase 2 |
+| Impact adjustment | Changing an information type's provisional C/I/A rating to fit your system, with a written justification. | Phase 2 |
+| SC notation | The FIPS 199 way of writing a rating: SC <type> = {(confidentiality, L/M/H), (integrity, L/M/H), (availability, L/M/H)}. | Phase 2 |
+| Information Owner (IO) | The agency official who owns a type of information and sets how it must be protected. The System Owner gets protection requirements from the IO. | Phase 2 |
+| Authentication data | Secrets that prove identity: passwords, MFA devices, session tokens. If they leak, someone can impersonate a user. | Phase 2 |
+| Security finding | A possible weakness or threat flagged by a tool (e.g., GuardDuty, Security Hub). It is not yet confirmed as an incident. | Phase 2 |
+| Security incident | An event that actually threatens or harms a system's confidentiality, integrity or availability, confirmed through analysis. | Phase 2 |
+| PTA (Privacy Threshold Analysis) | A short agency questionnaire that decides whether a system handles PII and whether a full PIA is needed. | Phase 2 |
+| PIA (Privacy Impact Assessment) | An agency's detailed analysis of how a system collects, uses and protects PII, and the privacy risks involved. | Phase 2 |
